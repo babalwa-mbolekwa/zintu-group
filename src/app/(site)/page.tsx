@@ -1,6 +1,7 @@
 import { ShieldCheck, MapPin, Users, Clock } from "lucide-react";
 import { Container, Section, SectionHeading, ButtonLink, Eyebrow } from "@/components/ui";
 import { DivisionCards, CtaBand } from "@/components/blocks";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { getSettings, getTestimonials } from "@/lib/content";
 
 export default async function HomePage() {
@@ -8,30 +9,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-dark text-white">
-        <div
-          aria-hidden
-          className="absolute -right-32 -top-32 size-[28rem] rounded-full bg-gold/20 blur-3xl"
-        />
-        <Container className="relative py-20 sm:py-28">
-          <Eyebrow>From Sterkspruit, for the Eastern Cape</Eyebrow>
-          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            One group. Three companies. Built on community.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
-            Zintu Group brings together event hire, construction and technology — serving families, businesses,
-            municipalities and government departments across the Eastern Cape and beyond.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/contact#quote" variant="light">
-              Get a quote
-            </ButtonLink>
-            <ButtonLink href="/tenders" className="border border-white/30 bg-transparent hover:bg-white/10">
-              Tenders & compliance
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
+      <HeroCarousel />
 
       <Section>
         <SectionHeading
