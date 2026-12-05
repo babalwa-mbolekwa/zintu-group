@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/*
+  Brand colours — placeholders until Zintu Group's real brand colours are chosen.
+  Change them here and the whole site updates.
+*/
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #2a1f17;          /* Zintu brown-black text */
+  --color-muted: #5f5a54;        /* secondary text */
+  --color-line: #e4e2dc;         /* borders */
+  --color-paper: #f8f7f3;        /* off-white like the sign */
+
+  --color-brand: #2b5f73;        /* Zintu steel blue: buttons, CTA band */
+  --color-brand-dark: #2b2f33;   /* Zintu brown: footer, hover */
+  --color-gold: #4a8ba3;         /* lighter blue accent: eyebrows, icons */
+
+  --color-events: #2b5f73;       /* blue */
+  --color-events-soft: #e8f0f3;
+  --color-construction: #6b4a33; /* warm brown */
+  --color-construction-soft: #f3ede7;
+  --color-tech: #3a7f8c;         /* teal-blue */
+  --color-tech-soft: #e6f2f3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
