@@ -47,3 +47,23 @@ export function whatsappLink(number: string | undefined, message: string) {
   if (!number) return null;
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Hero background photos. Put the images in /public/images/ and set the paths here,
+ * e.g. events: "/images/hero-events.jpg". Leave a value empty to use the plain colour instead.
+ * Landscape photos, at least 1920px wide, work best.
+ */
+export const HERO_IMAGES = {
+  group: "/images/hero-group.jpg",
+  events: "/images/hero-events.jpg",
+  construction: "/images/hero-construction.jpg",
+  tech: "/images/hero-tech.jpg",
+};
+
+/** Dark background colour behind each hero (shows when there is no photo, and while it loads). */
+export const HERO_BG = {
+  group: "bg-brand-dark",
+  events: "bg-events",
+  construction: "bg-[#151515]",
+  tech: "bg-[#1f4a52]",
+};

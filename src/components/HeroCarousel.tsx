@@ -4,14 +4,18 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link";
 import { Tent, HardHat, MonitorSmartphone } from "lucide-react";
 import clsx from "clsx";
+import { HeroBackground } from "./HeroBackground";
+import { HERO_BG, HERO_IMAGES } from "@/lib/site";
 
 type Slide = {
   id: string;
   label: string;
   /** Colour of the progress bar fill */
   barClass: string;
-  /** Section background + accent classes */
+  /** Background colour (shown when there is no photo) */
   bg: string;
+  /** Background photo path, set in HERO_IMAGES in src/lib/site.ts */
+  image?: string;
   eyebrowClass: string;
   ctaClass: string;
   eyebrow: string;
@@ -26,7 +30,8 @@ const SLIDES: Slide[] = [
     id: "group",
     barClass: "bg-gold",
     label: "Zintu Group",
-    bg: "bg-brand-dark",
+    bg: HERO_BG.group,
+    image: HERO_IMAGES.group,
     eyebrowClass: "text-gold",
     ctaClass: "bg-white text-brand hover:bg-paper",
     eyebrow: "From Sterkspruit, for the Eastern Cape",
@@ -38,7 +43,8 @@ const SLIDES: Slide[] = [
     id: "events",
     barClass: "bg-white",
     label: "Zintu Events",
-    bg: "bg-events",
+    bg: HERO_BG.events,
+    image: HERO_IMAGES.events,
     eyebrowClass: "text-white/70",
     ctaClass: "bg-white text-events hover:bg-paper",
     eyebrow: "Zintu Events",
@@ -51,7 +57,8 @@ const SLIDES: Slide[] = [
     id: "construction",
     barClass: "bg-construction",
     label: "Zintu Construction",
-    bg: "bg-[#151515]",
+    bg: HERO_BG.construction,
+    image: HERO_IMAGES.construction,
     eyebrowClass: "text-construction",
     ctaClass: "bg-construction text-white hover:brightness-110",
     eyebrow: "Zintu Construction",
@@ -64,7 +71,8 @@ const SLIDES: Slide[] = [
     id: "tech",
     barClass: "bg-white",
     label: "Zintu Tech",
-    bg: "bg-[#1f4a52]",
+    bg: HERO_BG.tech,
+    image: HERO_IMAGES.tech,
     eyebrowClass: "text-white/70",
     ctaClass: "bg-white text-tech hover:bg-paper",
     eyebrow: "Zintu Tech",
@@ -173,8 +181,9 @@ export function HeroCarousel() {
               inert={i !== pos}
               className={clsx("relative w-full shrink-0", s.bg)}
             >
-              <div aria-hidden className="absolute -right-32 -top-32 size-[28rem] rounded-full bg-white/5 blur-3xl" />
-              <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-24 pt-20 sm:px-8 sm:pt-28 lg:grid-cols-[1.6fr_1fr]">
+              <HeroBackground src={s.image} priority={i === 0} />
+              {!s.image && <div aria-hidden className="absolute -right-32 -top-32 size-[28rem] rounded-full bg-white/5 blur-3xl" />}
+              <div className="relative mx-auto grid min-h-[560px] w-full max-w-6xl items-center gap-10 px-5 pb-24 pt-36 sm:min-h-[680px] sm:px-8 sm:pt-40 lg:grid-cols-[1.6fr_1fr]">
                 <div>
                   <p className={clsx("text-sm font-semibold uppercase tracking-widest", s.eyebrowClass)}>{s.eyebrow}</p>
                   <Heading className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
@@ -190,7 +199,7 @@ export function HeroCarousel() {
                     </Link>
                   </div>
                 </div>
-                {s.visual && (
+                {s.visual && !s.image && (
                   <div aria-hidden className="hidden justify-self-center text-white/25 lg:block lg:size-72">
                     {s.visual}
                   </div>

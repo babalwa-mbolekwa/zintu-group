@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import clsx from "clsx";
 import type { Division, Project, Service } from "@/lib/types";
-import { DIVISION_INFO, formatRand } from "@/lib/site";
+import { DIVISION_INFO, HERO_BG, HERO_IMAGES, formatRand } from "@/lib/site";
+import { HeroBackground } from "./HeroBackground";
 import { imageUrl } from "@/sanity/image";
 import { Container, Eyebrow, ButtonLink } from "./ui";
 
@@ -19,25 +20,24 @@ export function DivisionHero({
   primaryCta: { href: string; label: string };
 }) {
   const info = DIVISION_INFO[division];
+  const image = HERO_IMAGES[division];
+  // Construction's orange reads well on black; the others use white buttons on their dark colour.
+  const cta = division === "construction" ? "bg-construction text-white hover:brightness-110" : "bg-white text-ink hover:bg-paper";
+  const eyebrow = division === "construction" ? "text-construction" : "text-white/70";
   return (
-    <section className={clsx("border-b border-line", info.accentSoft)}>
-      <Container className="py-16 sm:py-24">
-        <Eyebrow className={info.accentText}>{info.name}</Eyebrow>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted">{intro}</p>
+    <section className={clsx("relative overflow-hidden text-white", HERO_BG[division])}>
+      <HeroBackground src={image} priority />
+      <Container className="relative flex min-h-[460px] flex-col justify-center pb-20 pt-36 sm:min-h-[560px] sm:pt-40">
+        <Eyebrow className={eyebrow}>{info.name}</Eyebrow>
+        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{title}</h1>
+        <p className="mt-5 max-w-2xl text-lg text-white/80">{intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={primaryCta.href}
-            className={clsx(
-              "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white hover:opacity-90",
-              info.accent,
-            )}
+            className={clsx("inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition", cta)}
           >
             {primaryCta.label}
           </Link>
-          <ButtonLink href="/tenders" variant="secondary">
-            Tender documents
-          </ButtonLink>
         </div>
       </Container>
     </section>
