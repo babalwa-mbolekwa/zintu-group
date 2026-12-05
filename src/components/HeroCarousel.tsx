@@ -90,7 +90,9 @@ export function HeroCarousel() {
   // so the carousel always moves forward and loops forever without rewinding.
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const [keyboardPaused, setKeyboardPaused] = useState(false);
+const [hovered, setHovered] = useState(false);
+const paused = keyboardPaused || hovered;
   const [reducedMotion, setReducedMotion] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const count = SLIDES.length;
@@ -149,8 +151,8 @@ export function HeroCarousel() {
       aria-label="Zintu Group highlights"
       className="relative overflow-hidden text-white"
       // Pause only while someone is using the keyboard inside the carousel
-      onFocus={(e) => setPaused(e.target.matches(":focus-visible"))}
-      onBlur={() => setPaused(false)}
+      onFocus={(e) => setKeyboardPaused(e.target.matches(":focus-visible"))}
+      onBlur={() => setKeyboardPaused(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") next();
         if (e.key === "ArrowLeft") prev();
@@ -212,7 +214,14 @@ export function HeroCarousel() {
 
       {/* Progress indicators: short lines, the active one fills up, then moves to the next slide */}
       <div className="absolute inset-x-0 bottom-8">
-        <div className="mx-auto flex max-w-6xl justify-center gap-2 px-5 sm:px-8" role="tablist" aria-label="Choose a slide">
+        <div
+  className="mx-auto flex w-fit justify-center gap-2 px-5 sm:px-8"
+  role="tablist"
+  aria-label="Choose a slide"
+  // Pause while the mouse is over the progress lines (not on touch screens, where "hover" would get stuck)
+  onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+  onPointerLeave={() => setHovered(false)}
+>
           {SLIDES.map((s, i) => (
             <button
               key={s.id}
