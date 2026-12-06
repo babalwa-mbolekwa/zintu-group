@@ -59,7 +59,7 @@ const SLIDES: Slide[] = [
     label: "Zintu Construction",
     bg: HERO_BG.construction,
     image: HERO_IMAGES.construction,
-    eyebrowClass: "text-construction",
+    eyebrowClass: "text-construction-light",
     ctaClass: "bg-construction text-white hover:brightness-110",
     eyebrow: "Zintu Construction",
     title: "Building homes and infrastructure that last.",

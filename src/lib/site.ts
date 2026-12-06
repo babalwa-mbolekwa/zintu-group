@@ -54,7 +54,7 @@ export function whatsappLink(number: string | undefined, message: string) {
  * Landscape photos, at least 1920px wide, work best.
  */
 export const HERO_IMAGES = {
-  group: "/images/hero-group.jpg",
+  group: "/images/hero-group.png",
   events: "/images/hero-events.jpg",
   construction: "/images/hero-construction.jpg",
   tech: "/images/hero-tech.jpg",

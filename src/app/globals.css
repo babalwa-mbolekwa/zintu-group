@@ -18,8 +18,9 @@
 
   --color-events: #2b5f73;       /* blue */
   --color-events-soft: #e8f0f3;
-  --color-construction: #6b4a33; /* warm brown */
-  --color-construction-soft: #f3ede7;
+ --color-construction: #e2540b;        /* Zintu Construction orange: buttons, progress line */
+  --color-construction-light: #ff8a4c;  /* brighter orange for small text on dark photos */
+  --color-construction-soft: #fdeee5;
   --color-tech: #3a7f8c;         /* teal-blue */
   --color-tech-soft: #e6f2f3;
 }

@@ -18,10 +18,10 @@ export function HeroBackground({ src, priority = false, blur = false }: { src?: 
         className={clsx("object-cover", blur && "scale-105 blur-[3px]")}
       />
       {/* Darken the photo; slightly stronger at the top (menu) and bottom (indicators) */}
-      <div className="absolute inset-0 bg-black/50" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/40" />
+      <div className="absolute inset-0 bg-black/20" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/50 via-transparent to-black/40" />
       {/* Extra shade on the left, where the heading and text sit */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />   
+      <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/25 to-transparent" />   
     </div>
   );      
 }
