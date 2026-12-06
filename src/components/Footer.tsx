@@ -15,7 +15,7 @@ export async function Footer() {
     <footer className="mt-auto bg-brand-dark text-white/80">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo light />
+          <Logo />
           <p className="mt-4 text-sm leading-relaxed">{s.tagline}</p>
           <SocialLinks settings={s} className="mt-6 text-white" />
         </div>

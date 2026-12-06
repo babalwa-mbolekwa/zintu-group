@@ -1,11 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 
-/** Placeholder wordmark — swap for the real Zintu Group logo when it's ready. */
-export function Logo({ light = false }: { light?: boolean }) {
+/**
+ * Horizontal Zintu Group logo.
+ * `onPhoto` = version for the hero photos: black Z with a thin white edge and white "ZINTU".
+ */
+export function Logo({ onPhoto = false }: { onPhoto?: boolean }) {
   return (
-    <Link href="/" className="flex flex-col leading-none" aria-label="Zintu Group home">
-      <span className={`text-xl font-extrabold tracking-wide ${light ? "text-white" : "text-ink"}`}>ZINTU</span>
-      <span className={`text-[0.65rem] font-semibold tracking-[0.5em] ${light ? "text-white/70" : "text-brand"}`}>GROUP</span>
+    <Link href="/" className="flex items-center" aria-label="Zintu Group home">
+      {onPhoto ? (
+        <Image
+          src="/images/zintu-logo-horizontal-hero.png"
+          alt="Zintu Group"
+          width={687}
+          height={240}
+          priority
+          className="h-10 w-auto sm:h-12"
+        />
+      ) : (
+        <Image
+          src="/images/zintu-logo-horizontal.png"
+          alt="Zintu Group"
+          width={709}
+          height={240}
+          priority
+          className="h-10 w-auto sm:h-12"
+        />
+      )}
     </Link>
   );
 }

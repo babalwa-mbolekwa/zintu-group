@@ -31,7 +31,7 @@ export function Header() {
       )}
     >
       <Container className="flex h-20 items-center justify-between gap-6">
-        <Logo light={overlay} />
+        <Logo onPhoto={overlay} />
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV.map((item) => {
             const active = pathname === item.href;
