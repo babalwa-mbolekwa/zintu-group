@@ -22,7 +22,7 @@ export default function AboutPage() {
         <SectionHeading
           eyebrow="About us"
           title="Born in Sterkspruit. Growing across the Eastern Cape."
-          intro="[Write the Zintu Group story here: who founded it, when, why, and what the name means. Two or three short paragraphs is perfect.]"
+          intro="[TODO: Will write the Zintu Group story here: who founded it, when, why, and what the name means. Two or three short paragraphs.]"
         />
       </Section>
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="The group" title="Our companies" />
+        <SectionHeading eyebrow="The company" title="Our services" />
         <DivisionCards />
       </Section>
 

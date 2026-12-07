@@ -59,7 +59,7 @@ export const fallbackServices: Service[] = [
 ];
 
 export const fallbackProjects: Project[] = [
-  { _id: "pr1", division: "construction", title: "[Sample project — replace in the Studio]", location: "Sterkspruit", clientType: "Private", summary: "Add real projects with photos in the Studio under Zintu Construction → Projects.", featured: true },
+  { _id: "pr1", division: "construction", title: "[Sample project — to be replaced in the Studio]", location: "Sterkspruit", clientType: "Private", summary: "Will add real projects with photos in the Studio under Zintu Construction → Projects.", featured: true },
   { _id: "pr2", division: "tech", title: "Zintu Group website", location: "zintugroup.co.za", clientType: "Internal", summary: "Group website with three divisions, built with Next.js and Sanity.", featured: true },
 ];
 
