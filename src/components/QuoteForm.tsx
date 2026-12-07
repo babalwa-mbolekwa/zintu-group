@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { submitQuote, type QuoteState } from "@/actions/quote";
 
 type Props = {
-  division: "events" | "construction" | "tech" | "general";
+  division: "events" | "construction" | "tech" | "funding" | "general";
   /** Items picked from the Events catalogue */
   items?: { name: string; qty: number }[];
   showDivisionPicker?: boolean;
@@ -35,12 +35,13 @@ export function QuoteForm({ division, items = [], showDivisionPicker = false, da
     <form action={action} className="space-y-5 rounded-2xl border border-line bg-white p-6 sm:p-8" noValidate>
       {showDivisionPicker ? (
         <label className="block">
-          <span className="text-sm font-semibold">What do you need help with?</span>
+          <span className="text-sm font-semibold">How can we help?</span>
           <select name="division" defaultValue={division} className={inputClass}>
             <option value="general">General enquiry</option>
             <option value="events">Events & hire (tents, chairs, toilets…)</option>
             <option value="construction">Construction</option>
             <option value="tech">Website, app or SEO</option>
+            <option value="funding">Funding, sponsorship or investment</option>
           </select>
         </label>
       ) : (

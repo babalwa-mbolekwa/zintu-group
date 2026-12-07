@@ -6,7 +6,7 @@ import { Resend } from "resend";
 export type QuoteState = { status: "idle" | "success" | "error"; message?: string; fieldErrors?: Record<string, string[]> };
 
 const QuoteSchema = z.object({
-  division: z.enum(["events", "construction", "tech", "general"]),
+  division: z.enum(["events", "construction", "tech", "general", "funding"]),
   name: z.string().trim().min(2, "Please enter your name"),
   phone: z.string().trim().min(9, "Please enter a phone number we can call or WhatsApp"),
   email: z.union([z.literal(""), z.email("Please enter a valid email")]),
@@ -23,6 +23,7 @@ const DIVISION_LABEL = {
   construction: "Zintu Construction",
   tech: "Zintu Tech",
   general: "Zintu Group",
+  funding: "Funding / sponsorship / investment",
 } as const;
 
 export async function submitQuote(_prev: QuoteState, formData: FormData): Promise<QuoteState> {
@@ -47,7 +48,7 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
   }
 
   const lines = [
-    `New quote request — ${DIVISION_LABEL[q.division]}`,
+    `New enquiry — ${DIVISION_LABEL[q.division]}`,
     "",
     `Name: ${q.name}`,
     `Phone: ${q.phone}`,
@@ -65,8 +66,8 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
 
   if (!apiKey || !to) {
     // Email not set up yet (local development) — log instead so nothing is lost while testing.
-    console.log("[quote request — email not configured]\n" + text);
-    return { status: "success", message: "Thank you! We’ve received your request and will be in touch shortly." };
+    console.log("[new enquiry — email not configured]\n" + text);
+    return { status: "success", message: "Thank you! We've received your enquiry and will be in touch shortly." };
   }
 
   try {
@@ -75,16 +76,16 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
       from,
       to: to.split(",").map((s) => s.trim()),
       replyTo: q.email || undefined,
-      subject: `Quote request: ${DIVISION_LABEL[q.division]} — ${q.name}`,
+      subject: `Website enquiry: ${DIVISION_LABEL[q.division]} — ${q.name}`,
       text,
     });
     if (error) throw new Error(error.message);
-    return { status: "success", message: "Thank you! We’ve received your request and will be in touch shortly." };
+    return { status: "success", message: "Thank you! We've received your enquiry and will be in touch shortly." };
   } catch (error) {
-    console.error("Failed to send quote email", error);
+    console.error("Failed to send enquiry email", error);
     return {
       status: "error",
-      message: "Sorry, something went wrong sending your request. Please call or WhatsApp us instead.",
+      message: "Sorry, something went wrong sending your enquiry. Please call or WhatsApp us instead.",
     };
   }
 }
