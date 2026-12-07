@@ -22,7 +22,7 @@ export type SiteSettings = {
   cidbGrading?: string;
   taxCompliant?: boolean;
   companyProfileUrl?: string;
-    facebookUrl?: string;
+  facebookUrl?: string;
   instagramUrl?: string;
   tiktokUrl?: string;
 };
@@ -63,10 +63,14 @@ export type Project = {
   title: string;
   location?: string;
   clientType?: string;
+  /** ISO date, e.g. 2026-12-05 */
+  date?: string;
   year?: number;
   summary?: string;
   url?: string;
-  images?: SanityImage[];
+  images?: (SanityImage & { caption?: string })[];
+  /** Photos from /public, used only for sample content before Sanity is connected */
+  localPhotos?: string[];
   featured?: boolean;
 };
 

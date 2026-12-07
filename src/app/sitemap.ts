@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/events", "/construction", "/tech", "/about", "/tenders", "/contact"];
+  const pages = ["", "/events", "/construction", "/tech", "/gallery", "/about", "/tenders", "/contact"];
   return pages.map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly",

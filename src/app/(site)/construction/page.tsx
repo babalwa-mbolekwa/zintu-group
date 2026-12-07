@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { HardHat, ClipboardCheck, Users } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui";
-import { DivisionHero, ServiceGrid, ProjectGrid, CtaBand, JsonLd } from "@/components/blocks";
+import { DivisionHero, ServiceGrid, CtaBand, JsonLd } from "@/components/blocks";
+import { AlbumGallery } from "@/components/AlbumGallery";
+import { toAlbums } from "@/lib/albums";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getProjects, getServices, getSettings } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
@@ -57,9 +59,16 @@ export default async function ConstructionPage() {
       </section>
 
       {projects.length > 0 && (
-        <Section>
-          <SectionHeading eyebrow="Projects" eyebrowClass="text-construction" title="Recent work" />
-          <ProjectGrid projects={projects} division="construction" />
+        <Section id="gallery" className="scroll-mt-16">
+          <SectionHeading
+            eyebrow="Our work"
+            eyebrowClass="text-construction"
+            title="Projects we’ve built"
+            intro="Tap a project to see the photos."
+          />
+          <div className="mt-10">
+            <AlbumGallery albums={toAlbums(projects)} />
+          </div>
         </Section>
       )}
 

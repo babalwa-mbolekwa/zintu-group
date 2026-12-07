@@ -19,8 +19,14 @@ export const structure: StructureResolver = (S) =>
               S.documentTypeListItem("hireItem").title("Hire items"),
               S.documentTypeListItem("eventPackage").title("Packages"),
               S.listItem()
-                .title("Past events")
-                .child(S.documentList().title("Past events").filter('_type == "project" && division == "events"')),
+                .title("Photo albums (past events)")
+                .child(
+                  S.documentList()
+                    .title("Photo albums (past events)")
+                    .apiVersion("2025-10-01")
+                    .filter('_type == "project" && division == "events"')
+                    .initialValueTemplates([S.initialValueTemplateItem("project-events")]),
+                ),
             ]),
         ),
       S.listItem()
@@ -33,8 +39,14 @@ export const structure: StructureResolver = (S) =>
                 .title("Services")
                 .child(S.documentList().title("Services").filter('_type == "service" && division == "construction"')),
               S.listItem()
-                .title("Projects")
-                .child(S.documentList().title("Projects").filter('_type == "project" && division == "construction"')),
+                .title("Photo albums (projects)")
+                .child(
+                  S.documentList()
+                    .title("Photo albums (projects)")
+                    .apiVersion("2025-10-01")
+                    .filter('_type == "project" && division == "construction"')
+                    .initialValueTemplates([S.initialValueTemplateItem("project-construction")]),
+                ),
             ]),
         ),
       S.listItem()
@@ -48,7 +60,13 @@ export const structure: StructureResolver = (S) =>
                 .child(S.documentList().title("Services").filter('_type == "service" && division == "tech"')),
               S.listItem()
                 .title("Portfolio")
-                .child(S.documentList().title("Portfolio").filter('_type == "project" && division == "tech"')),
+                .child(
+                  S.documentList()
+                    .title("Portfolio")
+                    .apiVersion("2025-10-01")
+                    .filter('_type == "project" && division == "tech"')
+                    .initialValueTemplates([S.initialValueTemplateItem("project-tech")]),
+                ),
             ]),
         ),
       S.divider(),

@@ -63,8 +63,8 @@ export async function getServices(division: Division): Promise<Service[]> {
   );
 }
 
-const PROJECTS_QUERY = defineQuery(`*[_type == "project" && division == $division] | order(year desc){
-  _id, division, title, location, clientType, year, summary, url, images, featured
+const PROJECTS_QUERY = defineQuery(`*[_type == "project" && division == $division] | order(coalesce(date, string(year)) desc){
+  _id, division, title, location, clientType, date, year, summary, url, images, featured
 }`);
 
 export async function getProjects(division: Division): Promise<Project[]> {

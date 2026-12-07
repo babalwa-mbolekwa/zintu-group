@@ -16,7 +16,16 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // "Company details" is a single document — hide it from the "create new" menu
-    templates: (templates) => templates.filter((t) => t.schemaType !== "siteSettings"),
+    templates: (templates) => [
+      ...templates.filter((t) => t.schemaType !== "siteSettings"),
+      // "+ New" inside a division's album list starts with that division already picked
+      ...(["events", "construction", "tech"] as const).map((division) => ({
+        id: `project-${division}`,
+        title: "Project / photo album",
+        schemaType: "project",
+        value: { division },
+      })),
+    ],
   },
   document: {
     actions: (actions, ctx) =>
