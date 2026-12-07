@@ -51,7 +51,7 @@ export default async function EventsPage() {
       <DivisionHero
         division="events"
         title="Tents, chairs, toilets & sound — delivered and set up."
-        intro="From funerals and weddings to imbizos and government launches, we supply and set up everything your event needs."
+        intro="From imigidi, funerals and weddings to imbizos and government launches, we supply and set up everything your event needs."
         primaryCta={{ href: "#catalogue", label: "Browse hire items" }}
       />
 

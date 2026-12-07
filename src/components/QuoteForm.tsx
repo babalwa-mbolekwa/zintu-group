@@ -79,7 +79,7 @@ export function QuoteForm({ division, items = [], showDivisionPicker = false, da
         <Field label="Email (optional)" error={err("email")}>
           <input name="email" type="email" autoComplete="email" className={inputClass} />
         </Field>
-        <Field label={dateLabel}>
+        <Field label={`${dateLabel} (optional)`}>
           <input name="eventDate" type="date" className={inputClass} />
         </Field>
       </div>
