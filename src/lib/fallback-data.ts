@@ -11,7 +11,7 @@ export const fallbackSettings: SiteSettings = {
   phone: "078 992 5346",
   whatsappNumber: "27789925346", // if this number is on WhatsApp
   email: "info@zintugroup.co.za",
-  address: "[Street / village], Sterkspruit, Eastern Cape",
+  address: "Dibinkonzo Village, Sterkspruit, Eastern Cape",
   serviceAreas: ["Sterkspruit", "Joe Gqabi District", "Eastern Cape", "Nationwide on request"],
   cipcNumber: "[CIPC registration number]",
   csdNumber: "[CSD supplier number]",
