@@ -13,9 +13,9 @@ export default async function HomePage() {
 
       <Section>
         <SectionHeading
-          eyebrow="Our companies"
+          eyebrow="Our services"
           title="Everything you need, from one trusted name"
-          intro="Choose a division to see what we offer."
+          intro="Explore our services. See what we offer."
         />
         <DivisionCards />
       </Section>
