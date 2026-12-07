@@ -20,7 +20,7 @@ export async function Footer() {
           <SocialLinks settings={s} className="mt-4 text-white" />
         </div>
         <div>
-          <h3 className="font-semibold text-white">Our companies</h3>
+          <h3 className="font-semibold text-white">Our services</h3>
           <ul className="mt-4 space-y-2 text-sm">
             {DIVISIONS.map((d) => (
               <li key={d}>

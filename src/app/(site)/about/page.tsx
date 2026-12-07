@@ -4,7 +4,7 @@ import { DivisionCards, CtaBand } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About Zintu Group",
-  description: "Zintu Group is a family of companies founded in Sterkspruit, Eastern Cape, spanning events, construction and technology.",
+  description: "Zintu Group is founded in Sterkspruit, Eastern Cape, spanning events, construction and technology.",
   alternates: { canonical: "/about" },
 };
 
