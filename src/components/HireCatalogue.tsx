@@ -124,7 +124,7 @@ export function HireCatalogue({ items, categories }: { items: CatalogueItem[]; c
       {totalUnits > 0 && (
         <a
           href="#events-quote"
-          className="fixed inset-x-4 bottom-4 z-30 flex items-center justify-between rounded-full bg-events px-6 py-4 font-semibold text-white shadow-xl sm:inset-x-auto sm:right-6 sm:w-96"
+          className="fixed inset-x-4 bottom-20 z-30 flex items-center justify-between rounded-full bg-events px-6 py-4 font-semibold text-white shadow-xl sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:w-96 sm:-translate-x-1/2"
         >
           <span>
             {selected.length} item{selected.length > 1 ? "s" : ""} selected

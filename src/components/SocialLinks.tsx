@@ -1,31 +1,36 @@
-import { siFacebook, siInstagram, siTiktok } from "simple-icons";
+import { siFacebook, siInstagram, siTiktok, siWhatsapp } from "simple-icons";
 import clsx from "clsx";
 import type { SiteSettings } from "@/lib/types";
+import { whatsappLink } from "@/lib/site";
 
-const NETWORKS = [
-  { key: "facebookUrl", label: "Facebook", icon: siFacebook },
-  { key: "instagramUrl", label: "Instagram", icon: siInstagram },
-  { key: "tiktokUrl", label: "TikTok", icon: siTiktok },
-] as const;
-
-/** Shows an icon for each social link that has been filled in. */
+/** Shows an icon for each social link / WhatsApp number that has been filled in. */
 export function SocialLinks({ settings, className }: { settings: SiteSettings; className?: string }) {
-  const links = NETWORKS.filter((n) => settings[n.key]);
+  const links = [
+    {
+      label: "WhatsApp",
+      icon: siWhatsapp,
+      href: whatsappLink(settings.whatsappNumber, "Hi Zintu Group, I’d like to find out more about…"),
+    },
+    { label: "Facebook", icon: siFacebook, href: settings.facebookUrl },
+    { label: "Instagram", icon: siInstagram, href: settings.instagramUrl },
+    { label: "TikTok", icon: siTiktok, href: settings.tiktokUrl },
+  ].filter((l) => l.href);
+
   if (links.length === 0) return null;
 
   return (
     <ul className={clsx("flex items-center gap-3", className)}>
-      {links.map((n) => (
-        <li key={n.key}>
+      {links.map((l) => (
+        <li key={l.label}>
           <a
-            href={settings[n.key]}
+            href={l.href!}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Zintu Group on ${n.label}`}
+            aria-label={`Zintu Group on ${l.label}`}
             className="grid size-10 place-items-center rounded-full bg-current/10 transition-colors hover:bg-current/20"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>
-              <path d={n.icon.path} />
+              <path d={l.icon.path} />
             </svg>
           </a>
         </li>
