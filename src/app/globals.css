@@ -25,6 +25,12 @@
   --color-tech-soft: #e6f2f3;
 }
 
+/*
+  "on-hero:" styles apply when the page contains a photo hero (an element with data-hero).
+  The header uses them to float transparently over the photo.
+*/
+@custom-variant on-hero (body:has([data-hero]:not([style*="display: none"], [style*="display: none"] *)) &);
+
 html {
   scroll-behavior: smooth;
 }

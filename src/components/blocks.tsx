@@ -25,7 +25,7 @@ export function DivisionHero({
   const cta = division === "construction" ? "bg-construction text-white hover:brightness-110" : "bg-white text-ink hover:bg-paper";
   const eyebrow = division === "construction" ? "text-construction" : "text-white/70";
   return (
-    <section className={clsx("relative overflow-hidden text-white", HERO_BG[division])}>
+    <section data-hero className={clsx("relative overflow-hidden text-white", HERO_BG[division])}>
       <HeroBackground src={image} priority />
       <Container className="relative flex min-h-[460px] flex-col justify-center pb-20 pt-36 sm:min-h-[560px] sm:pt-40">
         <Eyebrow className={eyebrow}>{info.name}</Eyebrow>

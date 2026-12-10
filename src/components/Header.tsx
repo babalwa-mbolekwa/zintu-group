@@ -17,22 +17,18 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** Pages that start with a full-width photo hero: the menu floats transparently on top of it. */
-const OVERLAY_PAGES = ["/", "/events", "/construction", "/tech"];
-
+/**
+ * Solid menu by default. On pages with a photo hero (data-hero), the `on-hero:` styles
+ * (defined in globals.css) make it float transparently over the photo with white text.
+ * The address is only used to underline the current page.
+ */
 export function Header() {
   const pathname = usePathname();
-  const overlay = OVERLAY_PAGES.includes(pathname);
 
   return (
-    <header
-      className={clsx(
-        "z-40 w-full",
-        overlay ? "absolute inset-x-0 top-0 text-white" : "relative border-b border-line bg-paper text-ink",
-      )}
-    >
+    <header className="relative z-40 w-full border-b border-line bg-paper text-ink on-hero:absolute on-hero:inset-x-0 on-hero:top-0 on-hero:border-transparent on-hero:bg-transparent on-hero:text-white">
       <Container className="flex h-20 items-center justify-between gap-6">
-        <Logo onPhoto={overlay} />
+        <Logo />
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV.map((item) => {
             const active = pathname === item.href;
@@ -42,9 +38,8 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "text-sm font-medium transition-colors",
-                  overlay ? "text-white/80 hover:text-white" : "text-muted hover:text-ink",
-                  active && (overlay ? "text-white underline underline-offset-8" : "text-ink underline underline-offset-8"),
+                  "text-sm font-medium text-muted transition-colors hover:text-ink on-hero:text-white/80 on-hero:hover:text-white",
+                  active && "text-ink underline underline-offset-8 on-hero:text-white",
                 )}
               >
                 {item.label}
@@ -54,22 +49,14 @@ export function Header() {
         </nav>
         <Link
           href="/contact#quote"
-          className={clsx(
-            "hidden rounded-full px-6 py-3 text-sm font-semibold transition-colors lg:inline-flex",
-            overlay ? "bg-white text-brand hover:bg-paper" : "bg-brand text-white hover:bg-brand-dark",
-          )}
+          className="hidden rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark lg:inline-flex on-hero:bg-white on-hero:text-brand on-hero:hover:bg-paper"
         >
           Get a quote
         </Link>
 
         {/* Mobile menu: works without JavaScript */}
         <details className="group relative lg:hidden">
-          <summary
-            className={clsx(
-              "flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border [&::-webkit-details-marker]:hidden",
-              overlay ? "border-white/30 bg-white/10 backdrop-blur" : "border-line bg-white",
-            )}
-          >
+          <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-line bg-white on-hero:border-white/30 on-hero:bg-white/10 on-hero:backdrop-blur [&::-webkit-details-marker]:hidden">
             <Menu className="size-5" aria-hidden />
             <span className="sr-only">Open menu</span>
           </summary>

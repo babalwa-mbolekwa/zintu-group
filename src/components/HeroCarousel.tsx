@@ -147,6 +147,7 @@ const paused = keyboardPaused || hovered;
 
   return (
     <section
+      data-hero
       aria-roledescription="carousel"
       aria-label="Zintu Group highlights"
       className="relative overflow-hidden text-white"
